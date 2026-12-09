@@ -1,0 +1,57 @@
+# FileWatch – File Integrity Monitor
+
+## Project Overview
+FileWatch is a beginner-level cybersecurity project developed using Python. It monitors file integrity by generating SHA-256 hash values.
+
+## Objective
+To detect file modifications by comparing SHA-256 hash values before and after changes.
+
+## Technologies Used
+- Python
+- hashlib
+- os
+- SHA-256 Algorithm
+- Visual Studio Code
+
+## Project Structure
+
+FileWatch/
+- main.py
+- README.md
+- test_folder/
+  - file1.txt
+  - file2.txt
+  - file3.txt
+  - file4.txt
+  - file5.txt
+
+## Features
+1. Generates SHA-256 hashes for files.
+2. Detects file modifications.
+3. Reads files in binary mode.
+4. Handles missing and unreadable files.
+5. Processes files in small chunks.
+
+## How to Run
+
+1. Install Python.
+2. Open the project folder in VS Code.
+3. Open the terminal.
+4. Execute:
+
+python main.py
+
+## Testing
+- Generated hashes for five sample files.
+- Modified one character in a file.
+- Observed a different SHA-256 hash.
+- Verified unchanged files retained their hashes.
+- Tested missing-file error handling.
+
+## Legal and Ethical Notes
+This project is intended only for educational purposes.
+
+Use it only on files you own or have permission to access. Do not use it to monitor files without authorization.
+
+## Conclusion
+FileWatch demonstrates how SHA-256 hashing can help identify unauthorized file modifications and maintain file integrity.
