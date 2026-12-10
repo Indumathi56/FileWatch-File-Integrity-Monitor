@@ -1,7 +1,10 @@
+
 import hashlib
 import os
+import json
+import sys
 
-# Function to calculate SHA-256 hash
+
 def hash_file(path):
     sha256 = hashlib.sha256()
 
@@ -22,25 +25,80 @@ def hash_file(path):
         return None
 
 
-# Folder containing test files
-folder = "test_folder"
+def scan_folder(folder):
+    file_hashes = {}
 
-print("FILE INTEGRITY MONITOR")
-print("-" * 40)
+    for root, dirs, files in os.walk(folder):
+        for filename in files:
+            path = os.path.join(root, filename)
 
-# Calculate hash for every file
-for filename in os.listdir(folder):
-    path = os.path.join(folder, filename)
+            file_hash = hash_file(path)
 
-    if os.path.isfile(path):
-        file_hash = hash_file(path)
+            if file_hash:
+                relative_path = os.path.relpath(path, folder)
+                file_hashes[relative_path] = file_hash
 
-        if file_hash:
-            print(f"\nFile: {filename}")
-            print(f"SHA-256: {file_hash}")
-            print("\nTesting missing file:")
+    return file_hashes
 
-result = hash_file("missing.txt")
 
-if result is None:
-    print("Missing file handled successfully!")
+def save_baseline(folder):
+    data = scan_folder(folder)
+
+    with open("baseline.json", "w") as file:
+        json.dump(data, file, indent=4)
+
+    print("Baseline saved successfully!")
+    print(f"Total files: {len(data)}")
+
+
+def check_changes(folder):
+    if not os.path.exists("baseline.json"):
+        print("Baseline not found! Run baseline first.")
+        return
+
+    with open("baseline.json", "r") as file:
+        old_data = json.load(file)
+
+    new_data = scan_folder(folder)
+
+    old_files = set(old_data.keys())
+    new_files = set(new_data.keys())
+
+    added = new_files - old_files
+    deleted = old_files - new_files
+
+    modified = {
+        name for name in old_files & new_files
+        if old_data[name] != new_data[name]
+    }
+
+    print("\nFILE INTEGRITY REPORT")
+    print("-" * 40)
+
+    print("\nAdded files:")
+    for name in sorted(added):
+        print(name)
+
+    print("\nModified files:")
+    for name in sorted(modified):
+        print(name)
+
+    print("\nDeleted files:")
+    for name in sorted(deleted):
+        print(name)
+
+    if not added and not modified and not deleted:
+        print("\nNo changes detected!")
+
+
+if __name__ == "__main__":
+    folder = "test_folder"
+
+    if len(sys.argv) < 2:
+        print("Usage: python main.py baseline/check")
+    elif sys.argv[1] == "baseline":
+        save_baseline(folder)
+    elif sys.argv[1] == "check":
+        check_changes(folder)
+    else:
+        print("Invalid command!")
