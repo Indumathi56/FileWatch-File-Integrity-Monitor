@@ -55,3 +55,27 @@ Use it only on files you own or have permission to access. Do not use it to moni
 
 ## Conclusion
 FileWatch demonstrates how SHA-256 hashing can help identify unauthorized file modifications and maintain file integrity.
+
+
+
+
+## Task 2 – File Change Detection
+
+### New Features
+- Recursive folder scanning using os.walk()
+- SHA-256 file hashing
+- Baseline storage using JSON
+- Detection of added files
+- Detection of modified files
+- Detection of deleted files
+
+### Testing
+The project includes 5 automated test cases using pytest.
+
+Run tests using:
+
+```bash
+python -m pytest -v
+```
+
+All 5 test cases passed successfully.
