@@ -79,3 +79,52 @@ python -m pytest -v
 ```
 
 All 5 test cases passed successfully.
+
+
+## Week 3 – Continuous Monitoring and Alerts
+
+### New Features
+- Continuous file monitoring using periodic scans.
+- Real-time alerts when files are added, modified, or deleted.
+- Timestamp-based logging using `filewatch.log`.
+- Ignore rules for temporary files (`*.tmp`) and unwanted folders.
+- Error handling for missing and inaccessible files.
+- Graceful shutdown using `Ctrl + C`.
+
+### Configuration
+The `config.json` file contains:
+- `watch_folder` – Folder to monitor.
+- `scan_interval` – Time interval between scans.
+- `ignore_patterns` – Files and folders to exclude.
+
+### How to Run
+
+**1. Save the baseline**
+```bash
+python main.py baseline
+```
+
+**2. Check file changes**
+```bash
+python main.py check
+```
+
+**3. Start continuous monitoring**
+```bash
+python main.py watch
+```
+
+**4. Run tests**
+```bash
+pytest -v
+```
+
+### Testing
+- Verified file modification detection.
+- Tested temporary file exclusion.
+- Verified timestamp logging.
+- Tested continuous monitoring and graceful shutdown.
+- All 5 existing tests passed.
+
+### Technologies Used
+Python, SHA-256, hashlib, os, JSON, Logging, fnmatch, pytest.
