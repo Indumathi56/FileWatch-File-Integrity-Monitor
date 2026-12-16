@@ -1,0 +1,7 @@
+2026-12-16 09:50:05,928 - INFO - Monitoring stopped by user.
+2026-12-16 10:02:19,697 - INFO - Monitoring stopped by user.
+2026-12-16 10:03:37,998 - INFO - File change detected: file1.txt
+2026-12-16 10:09:53,171 - INFO - File change detected: file2.txt
+2026-12-16 10:09:55,179 - INFO - File change detected: file2.txt
+2026-12-16 10:13:11,908 - INFO - Monitoring stopped by user.
+2026-12-16 10:15:32,725 - INFO - Monitoring stopped by user.

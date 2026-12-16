@@ -1,0 +1,10 @@
+{
+    "watch_folder": "test_folder",
+    "scan_interval": 5,
+    "ignore_patterns": [
+        "*.tmp",
+        ".git",
+        "__pycache__",
+        ".pytest_cache"
+    ]
+}
