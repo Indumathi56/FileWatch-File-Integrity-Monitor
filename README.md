@@ -59,7 +59,7 @@ FileWatch demonstrates how SHA-256 hashing can help identify unauthorized file m
 
 
 
-## Task 2 – File Change Detection
+## Week 2 – File Change Detection
 
 ### New Features
 - Recursive folder scanning using os.walk()
