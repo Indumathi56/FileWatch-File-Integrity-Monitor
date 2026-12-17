@@ -128,3 +128,47 @@ pytest -v
 
 ### Technologies Used
 Python, SHA-256, hashlib, os, JSON, Logging, fnmatch, pytest.
+
+week 4
+## Streamlit Dashboard
+
+FileWatch includes a Streamlit dashboard for monitoring file integrity events.
+
+### Dashboard Features
+- Overview of file activity.
+- Added, modified, and deleted file statistics.
+- Event history and search filters.
+- File integrity report.
+- HTML report export.
+- Visual representation of file changes.
+
+### Requirements
+- Python 3
+- Streamlit
+- Pandas
+- Plotly
+
+### Installation
+
+```bash
+pip install streamlit pandas plotly
+```
+
+### Run the Dashboard
+
+```bash
+streamlit run dashboard.py
+```
+
+The dashboard opens in your web browser.
+
+### Testing
+
+Run the test suite using:
+
+```bash
+pytest
+```
+
+**Test Result:** 5 tests passed successfully.
+
